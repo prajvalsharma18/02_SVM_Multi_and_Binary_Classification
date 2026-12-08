@@ -1,0 +1,29 @@
+speaker_id,diagnosis,speaker_group,severity,number_of_audio_files,metadata_source,verification_status
+CF02,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CF03,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CF04,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CF05,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM01,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM04,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM05,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM06,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM08,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM09,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM10,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM12,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+CM13,CONTROL,CTL,UNKNOWN,5355,CTL dataset grouping and copied readme_UASpeech.txt naming convention: C = control,VERIFIED
+F02,DYSARTHRIC,DYS,Low,5356,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+F03,DYSARTHRIC,DYS,Very Low,5356,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+F04,DYSARTHRIC,DYS,Medium,5356,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+F05,DYSARTHRIC,DYS,High,5356,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M01,DYSARTHRIC,DYS,Very Low,2806,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M04,DYSARTHRIC,DYS,Very Low,3825,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M05,DYSARTHRIC,DYS,Medium,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M07,DYSARTHRIC,DYS,Low,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M08,DYSARTHRIC,DYS,High,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M09,DYSARTHRIC,DYS,High,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M10,DYSARTHRIC,DYS,High,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M11,DYSARTHRIC,DYS,Medium,4590,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M12,DYSARTHRIC,DYS,Very Low,4590,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M14,DYSARTHRIC,DYS,High,5355,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED
+M16,DYSARTHRIC,DYS,Low,4590,data/raw/DYS/UASpeech/doc/speaker_wordlist.xls,VERIFIED

@@ -1,0 +1,50 @@
+experiment: wav2vec2_base_severity_lospco_user_exclusions
+task: severity_classification
+protocol: lospco_four_class_cartesian_81_folds
+provenance:
+  requested_exclusions: [M01, M09, M14]
+  exclusion_ids_source: user-supplied task request
+  exclusions_confirmed_by_2026_paper: false
+  paper_reports_81_folds: true
+  cited_precedent_describes_balancing_four_classes_to_three_speakers: true
+  exact_2026_excluded_speaker_ids_confirmed: false
+model:
+  checkpoint: facebook/wav2vec2-base-960h
+  revision: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  sample_rate_hz: 16000
+  layers: [1, 4, 7, 12]
+  pooling: masked_temporal_mean
+  embedding_dim: 768
+data:
+  dataset: UA-Speech
+  blocks: [B1, B2, B3]
+  microphones: [M2, M3, M4, M5, M6, M7, M8]
+  labels: [Very Low, Low, Medium, High]
+  speaker_split_unit: speaker
+  eligible_speaker_counts: {Very Low: 3, Low: 3, Medium: 3, High: 3}
+  folds: 81
+  fold_rule: full_cartesian_product_one_test_speaker_per_severity_class
+  train_speakers_per_fold: 8
+  test_speakers_per_fold: 4
+  microphone_coverage_rule: do_not_skip_or_redefine_folds; block microphones missing any eligible speaker recordings
+classifier:
+  type: SVM
+  kernel: rbf
+  C: 1.0
+  gamma: 1 / (D * Var(X_train))
+  variance_scope: all scalar values in this fold's training recording feature matrix; numpy population variance
+  scaling: none
+cnn:
+  status: blocked
+  reason: exact filter counts, kernel sizes, dense widths, input shape, and other settings are not specified
+distilalhubert:
+  status: blocked
+  reason: exact paper checkpoint and project feature files are unavailable
+paper_result:
+  table: 10
+  wav2vec2_base_layer4_svm_percent: 47.30
+  wav2vec2_base_layer4_cnn_percent: 47.46
+limitations:
+  microphone_aggregation: unresolved_in_paper; report microphones independently
+  metric_aggregation: unresolved_in_paper; report fold_mean_and_pooled_repeated_recording_metrics
+  strict_author_speaker_subset: unresolved_until_authors_confirm_exclusion_ids

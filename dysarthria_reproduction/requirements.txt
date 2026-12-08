@@ -1,0 +1,28 @@
+# Install from this directory with: python -m pip install -r requirements.txt
+# Tested compatibility has not been established; constraints set minimum versions only.
+
+# Core data auditing, metadata, configuration, and classification
+PyYAML>=6.0
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.4
+xlrd>=2.0
+
+# Audio loading and feature extraction
+soundfile>=0.12
+librosa>=0.10
+
+# Wav2Vec2 model and Hugging Face checkpoint access
+torch>=2.7
+transformers>=4.52,<5
+huggingface-hub>=0.32
+
+# Progress display for longer extraction jobs
+tqdm>=4.66
+
+# Development and test suite
+pytest>=8.0
+
+# PyTorch wheels differ by operating system and CUDA version. Select the matching
+# PyTorch build for the target machine before installing this full requirements
+# set; this file intentionally does not force a CPU or CUDA wheel index.

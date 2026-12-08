@@ -1,0 +1,100 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Packaging and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test, coverage, and type-checker caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.mypy_cache/
+.pytype/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+
+# Logs and temporary files
+*.log
+logs/*
+!logs/.gitkeep
+dysarthria_reproduction/logs/*
+!dysarthria_reproduction/logs/.gitkeep
+*.tmp
+*.temp
+*.bak
+
+# Local datasets and derived research artifacts
+dysarthria_reproduction/data/raw/**
+dysarthria_reproduction/data/processed/**
+dysarthria_reproduction/data/splits/**
+dysarthria_reproduction/features/**
+dysarthria_reproduction/experiments/**
+dysarthria_reproduction/results/**
+dysarthria_reproduction/models/**
+
+# Keep data and output directory structure documentation when present
+!dysarthria_reproduction/data/raw/.gitkeep
+!dysarthria_reproduction/data/processed/.gitkeep
+!dysarthria_reproduction/data/splits/.gitkeep
+!dysarthria_reproduction/features/.gitkeep
+!dysarthria_reproduction/experiments/.gitkeep
+!dysarthria_reproduction/results/.gitkeep
+!dysarthria_reproduction/logs/.gitkeep
+
+# Hugging Face and common ML caches (may contain large model weights)
+.cache/huggingface/
+**/.cache/huggingface/
+**/huggingface_cache/
+**/transformers_cache/
+**/torch_cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+

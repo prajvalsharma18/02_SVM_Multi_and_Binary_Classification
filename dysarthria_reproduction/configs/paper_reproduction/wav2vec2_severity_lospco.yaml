@@ -1,0 +1,45 @@
+experiment: wav2vec2_base_severity_lospco
+task: severity_classification
+protocol: paper_lospco
+model:
+  checkpoint: facebook/wav2vec2-base-960h
+  revision: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  sample_rate_hz: 16000
+  layers: [4]
+  pooling: masked_temporal_mean
+  embedding_dim: 768
+data:
+  microphones: [M2, M3, M4, M5, M6, M7, M8]
+  blocks: [B1, B2, B3]
+  labels: [Very Low, Low, Medium, High]
+  include_healthy_controls: false
+  speaker_counts_by_severity: {"Very Low": 4, "Low": 3, "Medium": 3, "High": 5}
+  holdout_speakers_per_severity_per_fold: 1
+  exhaustive_fold_count_from_class_counts: 180
+  paper_reported_fold_count: 81
+  fold_count_conflict: true
+classifiers:
+  svm:
+    kernel: rbf
+    C: 1.0
+    gamma: "1 / (D * variance(X_train))"
+    scaling: none
+  cnn:
+    conv1d_layers: 2
+    activation: relu
+    dense_layers: 2
+    batch_size: 64
+    max_epochs: 100
+    early_stopping_patience: 20
+    learning_rate: 0.001
+    filters: null
+    kernel_sizes: null
+    dense_widths: null
+    dropout: null
+    input_tensor_shape: null
+    loss: cross_entropy
+    architecture_status: paper_parameters_incomplete
+paper_accuracy_percent:
+  wav2vec2_layer4_svm: 47.3
+  wav2vec2_layer4_cnn: 47.46
+execution_status: protocol_conflict_and_cnn_parameters_unresolved

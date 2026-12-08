@@ -1,0 +1,22 @@
+experiment: wav2vec2_base_binary_loso
+task: binary_detection
+protocol: standard_loso
+model:
+  checkpoint: facebook/wav2vec2-base-960h
+  revision: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  sample_rate_hz: 16000
+  layers: [1, 4, 7, 12]
+  pooling: masked_temporal_mean
+  embedding_dim: 768
+data:
+  microphones: [M2, M3, M4, M5, M6, M7, M8]
+  blocks: [B1, B2, B3]
+  labels: [Healthy, Dysarthric]
+  expected_fold_count: 28
+classifier:
+  type: SVM
+  kernel: rbf
+  C: 1.0
+  gamma: "1 / (D * variance(X_train))"
+  scaling: none
+execution_status: pending_full_microphone_features

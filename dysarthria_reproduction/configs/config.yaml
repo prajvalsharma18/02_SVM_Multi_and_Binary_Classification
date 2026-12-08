@@ -1,0 +1,74 @@
+dataset:
+  name: UA-Speech
+  raw_data_directory: ./data/raw
+  metadata_file: ./data/metadata/speaker_metadata.csv
+  supported_audio_formats: [".wav", ".flac", ".ogg", ".mp3"]
+
+model:
+  model_id: facebook/wav2vec2-base-960h
+  model_revision: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  known_remote_commit_sha: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  downloaded_revision: null
+  commit_sha: null
+  sampling_rate: 16000
+  hidden_dimension: 768
+  transformer_layers: 12
+  selected_layers: [1, 4, 7, 12]
+  pooling_method: mean
+  hidden_state_settings:
+    output_hidden_states: true
+  hidden_state_indexing_note: "For this checkpoint, hidden_states[0] is initial feature projection; selected Transformer layer n is hidden_states[n]."
+
+binary_experiment:
+  classes: [Healthy, Dysarthric]
+  eligible_speakers_expected: 28
+  eligible_speaker_source: all_confirmed_28_speakers
+
+severity_experiment:
+  classes: ["Very Low", Low, Medium, High]
+  eligible_speakers: dysarthric_speakers_only
+  healthy_speakers_excluded: true
+  eligible_speakers_expected: 15
+
+classifier:
+  algorithm: SVM
+  kernel: RBF
+  C: 1.0
+  gamma_formula: "1 / (D * Var(X))"
+  dimension: 768
+
+evaluation:
+  protocol: LOSO
+  speaker_level_splitting_enabled: true
+  utterance_level_random_splitting_disabled: true
+  binary_expected_folds: 28
+  severity_expected_folds: 15
+
+reproducibility:
+  random_seed: 42
+  logging:
+    level: INFO
+    log_directory: ./logs
+  device: auto
+
+microphone_conditions:
+  - name: mic_M3
+    microphone_id: M3
+    manifest: ./data/metadata/recording_manifest_M3.csv
+    status: proposed_not_trained
+  - name: mic_M5
+    microphone_id: M5
+    manifest: ./data/metadata/recording_manifest_M5.csv
+    status: proposed_not_trained
+  - name: mic_M6
+    microphone_id: M6
+    manifest: ./data/metadata/recording_manifest_M6.csv
+    status: proposed_not_trained
+  - name: mic_M7
+    microphone_id: M7
+    manifest: ./data/metadata/recording_manifest_M7.csv
+    status: proposed_not_trained
+
+recording_manifest:
+  master: ./data/metadata/recording_manifest.csv
+  apple_double_artifacts: ./results/tables/dataset_artifacts.csv

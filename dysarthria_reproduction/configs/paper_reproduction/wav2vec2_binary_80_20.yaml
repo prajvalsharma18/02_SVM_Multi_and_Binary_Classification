@@ -1,0 +1,43 @@
+experiment: wav2vec2_base_binary_80_20
+paper: Sanjay et al., Speech Communication 183 (2026), 103464
+task: binary_detection
+model:
+  checkpoint: facebook/wav2vec2-base-960h
+  revision: 22aad52d435eb6dbaf354bdad9b0da84ce7d6156
+  sample_rate_hz: 16000
+  layers: [1, 4, 7, 12]
+  pooling: masked_temporal_mean
+  embedding_dim: 768
+data:
+  microphones: [M2, M3, M4, M5, M6, M7, M8]
+  blocks: [B1, B2, B3]
+  labels: [Healthy, Dysarthric]
+  split: stratified_speaker_independent_80_20
+  seed: 42 # Reproducibility choice; paper does not report its split seed.
+  seed_status: implementation_choice_not_paper_value
+classifiers:
+  svm:
+    kernel: rbf
+    C: 1.0
+    gamma: "1 / (D * variance(X_train))"
+    scaling: none
+  cnn:
+    architecture:
+      conv1d_layers: 2
+      activation: relu
+      dense_layers: 2
+      binary_output_activation: sigmoid
+      filters: null
+      kernel_sizes: null
+      dense_widths: null
+      dropout: null
+      pooled_embedding_input_shape: null
+    optimizer: Adam
+    learning_rate: 0.001
+    batch_size: 64
+    max_epochs: 100
+    early_stopping_patience: 20
+    loss: cross_entropy
+    architecture_status: paper_parameters_incomplete
+paper_accuracy_percent: {"1": 99.73, "4": 99.72, "7": 98.97, "12": 92.76}
+execution_status: cnn_blocked_until_architecture_resolved

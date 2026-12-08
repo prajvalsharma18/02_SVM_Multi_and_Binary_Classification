@@ -1,0 +1,50 @@
+experiment: distilalhubert_severity_lospco
+task: severity_classification
+protocol: paper_lospco
+model:
+  family: DistilALHuBERT
+  checkpoint: null
+  checkpoint_variant: null
+  checkpoint_status: not_present_locally_and_not_identified_by_target_paper
+  official_source_repository: https://github.com/backspacetg/distilAlhubert
+  checkpoint_distribution: Google_Drive_small_middle_large
+  sample_rate_hz: 16000
+  layers: [4, 12]
+  pooling: temporal_mean
+  embedding_dim: 768
+data:
+  microphones: [M2, M3, M4, M5, M6, M7, M8]
+  blocks: [B1, B2, B3]
+  labels: [Very Low, Low, Medium, High]
+  include_healthy_controls: false
+  speaker_counts_by_severity: {"Very Low": 4, "Low": 3, "Medium": 3, "High": 5}
+  holdout_speakers_per_severity_per_fold: 1
+  exhaustive_fold_count_from_class_counts: 180
+  paper_reported_fold_count: 81
+classifiers:
+  svm:
+    kernel: rbf
+    C: 1.0
+    gamma: "1 / (D * variance(X_train))"
+    scaling: none
+  cnn:
+    conv1d_layers: 2
+    activation: relu
+    dense_layers: 2
+    batch_size: 64
+    max_epochs: 100
+    early_stopping_patience: 20
+    learning_rate: 0.001
+    filters: null
+    kernel_sizes: null
+    dense_widths: null
+    dropout: null
+    input_tensor_shape: null
+    loss: cross_entropy
+    architecture_status: paper_parameters_incomplete
+paper_accuracy_percent:
+  layer4_svm: 49.2
+  layer4_cnn: 49.9
+  layer12_svm: 48.8
+  layer12_cnn: 49.7
+execution_status: blocked_until_exact_checkpoint_and_protocol_resolved
